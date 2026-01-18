@@ -3,6 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
 import { PetModule } from './pet/pet.module';
+import { PetDiaryModule } from './pet-diary/pet-diary.module';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
@@ -19,6 +20,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     }),
     UserModule,
     PetModule,
+    PetDiaryModule,
   ],
   controllers: [AppController],
   providers: [AppService],

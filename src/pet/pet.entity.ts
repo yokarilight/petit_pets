@@ -8,8 +8,10 @@ import {
   JoinColumn,
   Index,
   DeleteDateColumn,
+  OneToMany,
 } from 'typeorm';
 import { User } from '../user/user.entity';
+import { PetDiary } from '../pet-diary/pet-diary.entity';
 
 export enum PetSpecies {
   CAT = 'CAT',
@@ -62,6 +64,9 @@ export class Pet {
 
   @Column({ name: 'user_id' })
   userId: string;
+
+  @OneToMany(() => PetDiary, (petDiary) => petDiary.pet)
+  petDiaries?: PetDiary[];
 
   /**
    * soft delete: use DeleteDateColumn
